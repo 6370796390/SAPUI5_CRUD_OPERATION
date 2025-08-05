@@ -1,0 +1,108 @@
+<mvc:View controllerName="btp.crudoperation.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core"
+    xmlns:p="sap.m.plugins"
+  xmlns:f="sap.ui.layout.form"
+    xmlns="sap.m">
+    <Page id="page" title="Product List">
+        <Table id="idProductsTable"
+            mode="MultiSelect"
+            selectionChange=".onRowSelectionChange" 
+            inset="false"
+            fixedLayout="false"
+            items="{Products>/d}">
+            <infoToolbar>
+                <OverflowToolbar>
+                    <Label text="Wide range of available products"/>
+                </OverflowToolbar>
+            </infoToolbar>
+            <columns>
+                <Column minScreenWidth="Tablet" demandPopin="true">
+                    <Text text="ID" />
+                </Column>
+                <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End">
+                    <Text text="Name" />
+                </Column>
+                <Column minScreenWidth="Desktop" demandPopin="true" hAlign="Center">
+                    <Text text="Description" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="ReleaseDate" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="DiscontinuedDate" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="Rating" />
+                </Column>
+                <Column hAlign="End">
+                    <Text text="Price" />
+                </Column>
+            </columns>
+            <items>
+                <ColumnListItem vAlign="Middle">
+                    <cells>
+                        <Text text="{Products>ID}" />
+                        <Text text="{Products>Name}" />
+                        <Text text="{Products>Description}" />
+                        <Text text="{Products>ReleaseDate}" />
+                        <Text text="{Products>DiscontinuedDate}" />
+                        <Text text="{Products>Rating}" />
+                        <Text text="{Products>Price}" />
+                    </cells>
+                </ColumnListItem>
+            </items>
+        </Table>
+
+        <VBox>
+    <f:SimpleForm
+      id="productForm"
+      editable="true"
+      layout="ResponsiveGridLayout"
+      title="Enter Product Details"
+      labelSpanL="3"
+      labelSpanM="3"
+      emptySpanL="4"
+      columnsL="1"
+      columnsM="1">
+
+      <Label text="ID" />
+      <Input id="idInput" type="Number" />
+
+      <Label text="Name" />
+      <Input id="nameInput" />
+
+      <Label text="Description" />
+      <Input id="descInput" />
+
+      <Label text="Release Date" />
+      <DatePicker id="releaseDateInput" displayFormat="yyyy-MM-dd" required="true"/>
+
+      <Label text="Discontinued Date" />
+      <DatePicker id="discontinuedDateInput" displayFormat="yyyy-MM-dd" required="true"/>
+
+      <Label text="Rating" />
+      <Input id="ratingInput" type="Number" />
+
+      <Label text="Price" />
+      <Input id="priceInput" type="Number" />
+    </f:SimpleForm>
+
+    <Button
+      text="Submit"
+      type="Emphasized"
+      press="onSubmit" />
+      
+  </VBox>
+   <Button
+            text="Edit"
+            type="Emphasized"
+            press=".onPressEdit"
+          />
+          <Button
+            text="Delete"
+             type="Emphasized"
+            press=".onPressDelete"
+          />
+    </Page>
+</mvc:View>
