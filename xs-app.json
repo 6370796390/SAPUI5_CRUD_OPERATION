@@ -4,7 +4,7 @@
   "routes": [
     {
       "source": "^<apply-service-segment-path>/(.*)$",
-      "target": "<apply-service-segment-path>/$1",
+      "target": "<apply-service-segment-path>/$1", 
       "destination": "Northwind",
       "authenticationType": "none",
       "csrfProtection": false

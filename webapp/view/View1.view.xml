@@ -3,6 +3,8 @@
     xmlns:core="sap.ui.core"
     xmlns:p="sap.m.plugins"
   xmlns:f="sap.ui.layout.form"
+  xmlns:l="sap.ui.layout"
+   xmlns:custom="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
     xmlns="sap.m">
     <Page id="page" title="Product List">
         <Table id="idProductsTable"
@@ -38,6 +40,12 @@
                 <Column hAlign="End">
                     <Text text="Price" />
                 </Column>
+                <Column hAlign="End">
+                <Text text="Edit Action"/>
+                </Column>
+                 <Column hAlign="End">
+                <Text text="Delete Action"/>
+                </Column>
             </columns>
             <items>
                 <ColumnListItem vAlign="Middle">
@@ -49,52 +57,29 @@
                         <Text text="{Products>DiscontinuedDate}" />
                         <Text text="{Products>Rating}" />
                         <Text text="{Products>Price}" />
+                       <Button text="Edit"
+                        type="Emphasized"
+                        press=".onEditProduct"
+                        class="sapUiSmallMarginEnd"
+                        id="edit_product"/>
+                        <Button text="Delete"
+                        type="Emphasized"
+                        press=".onPressDelete"
+                        />
+
                     </cells>
                 </ColumnListItem>
             </items>
         </Table>
 
-        <VBox>
-    <f:SimpleForm
-      id="productForm"
-      editable="true"
-      layout="ResponsiveGridLayout"
-      title="Enter Product Details"
-      labelSpanL="3"
-      labelSpanM="3"
-      emptySpanL="4"
-      columnsL="1"
-      columnsM="1">
+       
+                    <Button
+                     id="show_product"
+                     text="{i18n>showproduct}"
+                     press=".onShowProduct"
+                     class="sapUiSmallMarginEnd"/>
 
-      <Label text="ID" />
-      <Input id="idInput" type="Number" />
-
-      <Label text="Name" />
-      <Input id="nameInput" />
-
-      <Label text="Description" />
-      <Input id="descInput" />
-
-      <Label text="Release Date" />
-      <DatePicker id="releaseDateInput" displayFormat="yyyy-MM-dd" required="true"/>
-
-      <Label text="Discontinued Date" />
-      <DatePicker id="discontinuedDateInput" displayFormat="yyyy-MM-dd" required="true"/>
-
-      <Label text="Rating" />
-      <Input id="ratingInput" type="Number" />
-
-      <Label text="Price" />
-      <Input id="priceInput" type="Number" />
-    </f:SimpleForm>
-
-    <Button
-      text="Submit"
-      type="Emphasized"
-      press="onSubmit" />
-      
-  </VBox>
-   <Button
+   <!-- <Button
             text="Edit"
             type="Emphasized"
             press=".onPressEdit"
@@ -103,6 +88,103 @@
             text="Delete"
              type="Emphasized"
             press=".onPressDelete"
-          />
+          /> -->
+          <VBox>
+        <Table id="table"
+        mode="MultiSelect"
+        inset="false"
+        fixedLayout="false"
+        items="{Suppliers>/d}">
+        <infoToolbar>
+            <OverflowToolbar>
+                <Label text="Table of suppliers"/>
+            </OverflowToolbar>
+        </infoToolbar>
+        <columns>
+            <Column minScreenWidth="Tablet" demandPopin="true">
+                <Text text="ID" />
+            </Column>
+            <Column minScreenWidth="Desktop" demandPopin="true" hAlign="End">
+                <Text text="Name" />
+            </Column>
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <Text text="Street" />
+            </Column>
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <Text text="City" />
+            </Column>
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <Text text="State" />
+            </Column>
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <Text text="Zip Code" />
+            </Column>
+            <Column minScreenWidth="Desktop" demandPopin="true">
+                <Text text="Country" />
+            </Column>
+            <Column hAlign="End">
+                <Text text="Edit Action"/>
+            </Column>
+            <Column hAlign="End">
+                <Text text="Delete Action"/>
+            </Column>
+        </columns>
+        <items>
+            <ColumnListItem vAlign="Middle">
+                <cells>
+                    <Text text="{Suppliers>ID}" />
+                    <Text text="{Suppliers>Name}" />
+                    <Text text="{Suppliers>Address/Street}" />
+                    <Text text="{Suppliers>Address/City}" />
+                    <Text text="{Suppliers>Address/State}" />
+                    <Text text="{Suppliers>Address/ZipCode}" />
+                    <Text text="{Suppliers>Address/Country}" />
+                    <Button text="Edit"
+                        type="Emphasized"
+                        press=".onOpenEdit" 
+                        id="helloDialogButton"
+                        class="sapUiSmallMarginEnd"/>
+                    <Button text="Delete"
+                        type="Emphasized"
+                        press=".onDelete" />
+                </cells>
+            </ColumnListItem>
+        </items>
+    </Table>
+</VBox>
+ <VBox class="sapUiResponsiveMargin">
+    <f:SimpleForm
+      id="supplierform"
+      editable="true"
+      layout="ResponsiveGridLayout"
+      title="Enter Suppliers Details"
+      labelSpanL="3"
+      labelSpanM="3"
+      emptySpanL="4"
+      columnsL="1"
+      columnsM="1">
+
+      <Label text="ID" />
+      <Input id="id_Input" type="Number" />
+      <Label text="Name" />
+      <Input id="name_Input" />
+      <Label text="Street" />
+      <Input id="street_Input" />
+      <Label text="City" />
+      <Input id="city_Input" />
+      <Label text="State" />
+      <Input id="state_Input" />
+      <Label text="Zip Code" />
+      <Input id="ZipCode_Input" />
+      <Label text="Country" />
+      <Input id="Country_Input" />
+    </f:SimpleForm>
+    <Button
+      text="Submit"
+      class ="submitclass"
+      type="Emphasized"
+      press=".onpressSubmit" />
+      
+  </VBox>
     </Page>
 </mvc:View>
